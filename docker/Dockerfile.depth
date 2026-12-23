@@ -1,0 +1,17 @@
+# Zero-shot Depth Anything V2 on SpaceSense-Bench (Table II d of the paper). GPU, or CPU (slow).
+# The weights are downloaded at the first run: ViT-S is Apache-2.0, ViT-B and ViT-L are CC-BY-NC-4.0.
+#
+#   docker build -t spacesense:depth -f docker/Dockerfile.depth .
+#   docker run --rm --gpus all -v <data>:/data:ro -v <weights>:/weights spacesense:depth \
+#     --step 4 ACE Dawn
+#
+# <data> holds unpacked archives: <data>/<satellite>/<satellite>/<trajectory>/...
+# <weights> must be writable by user 1000.
+FROM python:3.11-slim-bookworm
+RUN pip install --no-cache-dir torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+RUN pip install --no-cache-dir transformers==4.46.3 numpy==1.26.4 Pillow==11.0.0 scipy==1.14.1
+RUN useradd --create-home spacesense
+COPY docker/demo/eval_depth_anything.py /opt/eval_depth_anything.py
+ENV HF_HOME=/weights PYTHONUNBUFFERED=1
+USER spacesense
+ENTRYPOINT ["python", "/opt/eval_depth_anything.py"]
