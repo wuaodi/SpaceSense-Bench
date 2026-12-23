@@ -1,0 +1,56 @@
+--- a/SpaceSense-Toolkit/convert/airsim_to_mmseg.py
++++ b/SpaceSense-Toolkit/convert/airsim_to_mmseg.py
+@@ -72,8 +72,9 @@
+ 
+ def extract_satellite_name(folder_name):
+     """Extract satellite name from folder name (strips leading timestamp prefix)."""
+-    if '_' in folder_name:
+-        return folder_name.split('_', 1)[1]
++    prefix, separator, name = folder_name.partition('_')
++    if separator and prefix.isdigit():
++        return name
+     return folder_name
+ 
+ 
+--- a/SpaceSense-Toolkit/convert/airsim_to_semantickitti.py
++++ b/SpaceSense-Toolkit/convert/airsim_to_semantickitti.py
+@@ -152,8 +152,9 @@
+ 
+ def extract_satellite_name(folder_name):
+     """Extract satellite name from folder name (strips leading timestamp prefix)."""
+-    if '_' in folder_name:
+-        return folder_name.split('_', 1)[1]
++    prefix, separator, name = folder_name.partition('_')
++    if separator and prefix.isdigit():
++        return name
+     return folder_name
+ 
+ 
+--- a/SpaceSense-Toolkit/convert/airsim_to_yolo.py
++++ b/SpaceSense-Toolkit/convert/airsim_to_yolo.py
+@@ -48,8 +48,9 @@
+ 
+ def extract_satellite_name(folder_name):
+     """Extract satellite name from folder name (strips leading timestamp prefix)."""
+-    if '_' in folder_name:
+-        return folder_name.split('_', 1)[1]
++    prefix, separator, name = folder_name.partition('_')
++    if separator and prefix.isdigit():
++        return name
+     return folder_name
+ 
+ 
+--- a/SpaceSense-Toolkit/visualize/raw_data_web_visualizer.py
++++ b/SpaceSense-Toolkit/visualize/raw_data_web_visualizer.py
+@@ -69,8 +69,9 @@
+ 
+ def extract_satellite_name(folder_name):
+     """Extract satellite name, stripping optional timestamp prefix like '20260114_ACE' -> 'ACE'."""
+-    if '_' in folder_name:
+-        return folder_name.split('_', 1)[1]
++    prefix, separator, name = folder_name.partition('_')
++    if separator and prefix.isdigit():
++        return name
+     return folder_name
+ 
+ 
